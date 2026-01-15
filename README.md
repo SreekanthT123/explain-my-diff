@@ -108,6 +108,56 @@ Default: **Backend**
 
 ---
 
+##  Local Setup
+
+### Backend
+- cd Backend
+- npm install
+- npm run dev
+
+### Frontend
+- cd Frontend/explain-my-diff-ui
+- npm install
+- ng serve
+
+
+---
+
+## Testing
+
+Manual testing scenarios:
+- Small meaningful change
+- Large diff with noise
+- Formatting-only changes
+- Identical inputs
+- Garbage input
+- Backend unavailable
+
+Expected behavior:
+- No crashes
+- Honest uncertainty
+- No false risk alarms
+- Predictable output structure
+
+---
+
+## Success Criteria
+
+ExplainMyDiff is successful if:
+- Developers quickly understand what changed
+- Noise is filtered out
+- Risk is highlighted conservatively
+- Output feels calm and trustworthy
+- The tool reduces cognitive load
+
+---
+
+## Philosophy
+
+ExplainMyDiff explains changes — it does not judge them.
+
+- Clarity beats confidence.
+- Honesty beats cleverness.
 ---
 
 ### 📄 License
