@@ -1,140 +1,163 @@
-# ExplainMyError
+# ExplainMyDiff
 
-**Understand errors. Fix faster.**
+**ExplainMyDiff** helps developers understand what actually changed between two versions of text and which changes might matter.
 
-ExplainMyError is a small developer tool that explains common error messages and stack traces in plain English.  
-It helps developers quickly understand *what an error means*, *why it usually happens*, and *what to check first* — without digging through docs or forums.
-
----
-
-## ✨ What ExplainMyError Does
-
-- Accepts error messages or stack traces
-- Explains the error in simple, human-readable terms
-- Highlights the most likely cause
-- Suggests the first thing to check
-- Clearly communicates uncertainty when context is limited
-
-This is a **best-effort explanation tool**, not a debugger or code fixer.
+It focuses on **signal over noise** and is designed to reduce confusion during debugging, reviews, and incident analysis.
 
 ---
 
-## 👨‍💻 Who Is This For?
+## Problem
 
-- Frontend developers (Angular, JavaScript, etc.)
-- Backend developers (Node.js and general errors)
-- Anyone who wants quick clarity on confusing error messages
+When looking at diffs, developers often face:
+- Large changes mixed with noise
+- Formatting-only differences hiding real changes
+- Uncertainty about which change could cause issues
+- Cognitive overload during reviews or incidents
 
----
+ExplainMyDiff exists to answer one simple question:
 
-## ❌ What This Tool Does NOT Do
-
-- It does **not** fix your code
-- It does **not** guarantee correctness
-- It does **not** replace debugging or testing
-- It does **not** generate code
-
-Explanations are based on common patterns and limited context.
+> “What actually changed here, and what should I care about?”
 
 ---
 
-## 🛠️ Tech Stack
+## What ExplainMyDiff Does
 
-- **Frontend:** Angular + Tailwind CSS
-- **Backend:** Node.js + Express
-- **AI:** OpenAI API
-- **Architecture:** Service-oriented backend with strict AI output contracts
+- Accepts two versions of text:
+  - **Before**
+  - **After**
+- Optional high-level context (Backend, Frontend, Config, etc.)
+- Produces a structured explanation:
+  - Summary of changes
+  - Key meaningful differences
+  - Potential risk areas (if any)
+  - First thing to verify after the change
+- Ignores formatting-only or insignificant differences
+- Admits uncertainty when no meaningful change exists
+- Never generates code or guesses intent
 
 ---
 
-## 🚀 Running the Project Locally
+## What ExplainMyDiff Does NOT Do
 
-### Prerequisites
-- Node.js (v18+ recommended)
-- An OpenAI API key
+This is intentional.
+
+ExplainMyDiff does **not**:
+- Perform code reviews
+- Judge correctness
+- Suggest refactors
+- Generate or modify code
+- Parse programming languages
+- Guarantee impact
+- Replace PR reviews or human judgment
+
+It explains **impact**, not **intent**.
 
 ---
 
-### 1️⃣ Backend Setup
+## How It Works
 
+1. Developer pastes the **Before** and **After** versions
+2. Optional context is selected
+3. Input is sent to the backend API
+4. An AI model explains the differences using strict rules
+5. The frontend renders a calm, readable explanation
+
+The AI output is constrained to a fixed JSON schema.
+
+---
+
+## Output Format
+
+ExplainMyDiff always returns the following fields:
+
+- **summary** – High-level explanation of what changed
+- **key_changes** – Plain-English description of important differences
+- **risk_areas** – Potential areas of concern (empty if none)
+- **what_to_check** – First thing to verify (empty if none)
+
+All values are strings. Empty strings are valid.
+
+---
+
+## Context Options
+
+Context helps bias interpretation but does not enforce assumptions.
+
+Available contexts:
+- Backend
+- Frontend
+- Config
+- API
+- Other / Not sure
+
+Default: **Backend**
+
+---
+
+## Tech Stack
+
+### Frontend
+- Angular (standalone components)
+- Tailwind CSS
+
+### Backend
+- Node.js
+- Express
+- OpenAI API
+- Environment-based configuration
+
+---
+
+##  Local Setup
+
+### Backend
 - cd Backend
 - npm install
+- npm run dev
 
-### Create a .env file inside the Backend folder:
-
-- OPENAI_API_KEY=your_openai_api_key_here
-
-### Start the backend server:
-
-- node src/index.js
-
-### Backend runs at:
-
-- http://localhost:3000
-
-### Health check:
-
-- GET /health
-
-### 2️⃣ Frontend Setup
-- cd Frontend/explain-my-error-ui
+### Frontend
+- cd Frontend/explain-my-diff-ui
 - npm install
 - ng serve
 
 
-### Frontend runs at:
+---
 
-- http://localhost:4200
+## Testing
+
+Manual testing scenarios:
+- Small meaningful change
+- Large diff with noise
+- Formatting-only changes
+- Identical inputs
+- Garbage input
+- Backend unavailable
+
+Expected behavior:
+- No crashes
+- Honest uncertainty
+- No false risk alarms
+- Predictable output structure
 
 ---
 
-## 📡 API Reference
+## Success Criteria
 
-- POST /api/explain-error
-
-- Request body:
-
-{
-  "errorText": "Cannot read properties of undefined (reading 'map')",
-  "framework": "Angular"
-}
-
-
-- Success response:
-
-{
-  "meaning": "Plain-English explanation of the error",
-  "cause": "Most likely reason the error occurs",
-  "check": "First thing the developer should check",
-  "mistake": "Common mistake related to this error"
-}
-
-
-- Error response:
-
-{
-  "error": "Could not explain this error."
-}
+ExplainMyDiff is successful if:
+- Developers quickly understand what changed
+- Noise is filtered out
+- Risk is highlighted conservatively
+- Output feels calm and trustworthy
+- The tool reduces cognitive load
 
 ---
 
-### ⚠️ Important Notes
+## Philosophy
 
-- Short or vague error messages may result in limited explanations
-- AI failures and network issues are handled gracefully
-- No internal stack traces or backend errors are exposed to users
+ExplainMyDiff explains changes — it does not judge them.
 
----
-
-### 🎯 Why This Project Exists
-
-#### ExplainMyError is part of a series of small AI-first MVPs built to focus on:
-- Safe AI integration
-- Prompt discipline and output validation
-- Clear UX for uncertainty
-- SaaS-ready backend architecture
-- The goal is clarity and trust — not hype.
-
+- Clarity beats confidence.
+- Honesty beats cleverness.
 ---
 
 ### 📄 License
